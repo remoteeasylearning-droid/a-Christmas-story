@@ -1,11 +1,25 @@
-<div align="center">
+# Майстерня різдвяних історій
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+Інтерактивна різдвяна творча вправа для учнів початкової школи: обери один із трьох чарівних конвертів та напиши власну історію до 5 речень із трьома запропонованими словами.
 
-  <h1>Built with AI Studio</h2>
+- Працює повністю у браузері (без реєстрації та серверного збереження).
+- Адаптивний дизайн для комп’ютерів, планшетів і смартфонів.
+- Головний автор кожної історії — дитина.
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+## Розміщення на GitHub Pages
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+Проєкт уже налаштовано для автоматичної публікації на GitHub Pages через GitHub Actions (`.github/workflows/deploy.yml`) із відносними шляхами до ресурсів (`base: './'`).
 
-</div>
+1. Завантаж (або синхронізуй) цей проєкт у свій репозиторій на GitHub у гілку `main`.
+2. У репозиторії відкрий **Settings → Pages**.
+3. У розділі **Build and deployment → Source** вибери **GitHub Actions**.
+4. Дочекайся завершення першого запуску workflow **Deploy to GitHub Pages** у вкладці **Actions** — після цього сайт стане доступним за посиланням `https://<твій-логін>.github.io/<назва-репозиторію>/`.
+
+## Локальний запуск і збірка
+
+```bash
+npm install
+npm run dev      # запуск у режимі розробки
+npm run build    # збірка статичного сайту у папку dist/
+npm run preview  # перегляд зібраної версії
+```

@@ -1,0 +1,6 @@
+{
+  "name": "Майстерня різдвяних історій",
+  "description": "Інтерактивна різдвяна творча вправа для учнів початкової школи: обери чарівний конверт із трьома словами та напиши власну різдвяну історію до 5 речень.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

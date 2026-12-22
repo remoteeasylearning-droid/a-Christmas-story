@@ -1,0 +1,233 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #FBF7F0;
+  --bg-parchment: #FFFDF9;
+  --bg-parchment-warm: #F6EFE2;
+  --ink-primary: #2D231C;
+  --ink-secondary: #5C4B3E;
+  --ink-muted: #7C6A5B;
+  --gold-main: #C48F2D;
+  --gold-soft: #E8C97E;
+  --gold-tint: #FBF3DE;
+  --red-festive: #A42B2B;
+  --red-deep: #7F1F1F;
+  --red-tint: #F9EBEB;
+  --turquoise-main: #1B6B73;
+  --turquoise-deep: #134E54;
+  --turquoise-tint: #E8F3F4;
+  --pine-dark: #254837;
+  --hairline: rgba(92, 75, 62, 0.14);
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    font-family: "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg-canvas);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: "Playfair Display", Georgia, serif;
+  }
+}
+
+.font-display {
+  font-family: "Playfair Display", Georgia, serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Soft storybook backdrop mask so center remains crisp and light */
+.backdrop-radial-mask {
+  mask-image: radial-gradient(ellipse 72% 68% at 50% 42%, rgba(0, 0, 0, 0.08) 0%, rgba(0, 0, 0, 0.35) 55%, rgba(0, 0, 0, 0.92) 100%);
+  -webkit-mask-image: radial-gradient(ellipse 72% 68% at 50% 42%, rgba(0, 0, 0, 0.08) 0%, rgba(0, 0, 0, 0.35) 55%, rgba(0, 0, 0, 0.92) 100%);
+}
+
+/* Subtle lined notebook paper styling for the writing field */
+.story-paper-lines {
+  background-color: #FFFDF9;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 35px,
+    rgba(196, 143, 45, 0.18) 35px,
+    rgba(196, 143, 45, 0.18) 36px
+  );
+  background-attachment: local;
+  line-height: 36px;
+}
+
+/* Falling snowflakes animation */
+@keyframes snowfall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: var(--snow-opacity, 0.7);
+  }
+  88% {
+    opacity: var(--snow-opacity, 0.7);
+  }
+  100% {
+    transform: translate3d(var(--snow-drift, 32px), 108vh, 0) rotate(220deg);
+    opacity: 0;
+  }
+}
+
+.snowflake {
+  position: fixed;
+  top: -2rem;
+  pointer-events: none;
+  z-index: 10;
+  will-change: transform, opacity;
+  animation: snowfall linear infinite;
+}
+
+/* Gentle twinkling fairy light glow */
+@keyframes fairyTwinkle {
+  0%, 100% {
+    opacity: 0.62;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+.fairy-bulb {
+  animation: fairyTwinkle ease-in-out infinite;
+  will-change: opacity, transform;
+}
+
+/* Gentle floating motion for celebration stars */
+@keyframes starPop {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.4) rotate(-25deg);
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--tx, 0px), var(--ty, -80px), 0) scale(1.1) rotate(35deg);
+  }
+}
+
+.celebration-star {
+  animation: starPop 1.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+/* Smooth fade-in-up reveal for stage transitions */
+@keyframes stageReveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.stage-reveal {
+  animation: stageReveal 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* 3D Envelope opening mechanics */
+.envelope-stage {
+  perspective: 1100px;
+}
+
+.envelope-flap {
+  transform-origin: top center;
+  transition: transform 0.65s cubic-bezier(0.32, 0.72, 0.16, 1), z-index 0.01s linear 0.32s;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.envelope-flap-open {
+  transform: rotateX(176deg);
+}
+
+.envelope-letter {
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.25s, opacity 0.45s ease 0.2s;
+}
+
+.envelope-seal {
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.28s ease;
+}
+
+.envelope-seal-open {
+  transform: translate(-50%, -50%) scale(0.5);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Delicate parchment shadow */
+.shadow-storybook {
+  box-shadow:
+    0 20px 50px -22px rgba(45, 35, 28, 0.18),
+    0 4px 14px -4px rgba(196, 143, 45, 0.12);
+}
+
+.shadow-envelope {
+  box-shadow:
+    0 18px 34px -16px rgba(45, 35, 28, 0.22),
+    0 3px 10px -2px rgba(45, 35, 28, 0.08);
+}
+
+.shadow-envelope-hover {
+  box-shadow:
+    0 26px 46px -18px rgba(45, 35, 28, 0.28),
+    0 8px 20px -6px rgba(196, 143, 45, 0.2);
+}
+
+/* Honor reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .snowflake,
+  .fairy-bulb,
+  .celebration-star,
+  .stage-reveal {
+    animation: none !important;
+  }
+
+  .envelope-flap,
+  .envelope-letter,
+  .envelope-seal {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Clean print layout for saving the story card */
+@media print {
+  body {
+    background: #FFFFFF !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-card {
+    box-shadow: none !important;
+    border: 1px solid #C48F2D !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+  }
+}
